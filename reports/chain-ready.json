@@ -1,0 +1,66 @@
+{
+  "remote": "https://github.com/dimaQA31/L11.git",
+  "fresh_clone_commit": "89cfe30a014ddeab79faf6b75dc8b66ece26bf20",
+  "fresh_clone_directory": "/private/tmp/paypilot-l11-chain-ready-xouyb5gu/repo",
+  "tested_paths": [
+    "app",
+    "tests",
+    "tools",
+    "mutants.toml",
+    "requirements.txt",
+    "pytest.ini"
+  ],
+  "tested_sources_equal_local_head": true,
+  "started_at": "2026-12-08T12:52:59.363343+00:00",
+  "finished_at": "2026-12-08T12:53:03.593004+00:00",
+  "python": "Python 3.14.5",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "dependencies": [
+    "coverage==7.18.0",
+    "iniconfig==2.3.1",
+    "packaging==26.4",
+    "pluggy==1.7.0",
+    "Pygments==2.21.0",
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0"
+  ],
+  "checks": [
+    {
+      "name": "manual",
+      "command": "python -m pytest tests/manual",
+      "exit_code": 0,
+      "started_at": "2026-12-08T12:52:59.363681+00:00",
+      "stdout_stderr_log": "reports/chain-ready/manual.log"
+    },
+    {
+      "name": "generated",
+      "command": "python -m pytest tests/generated",
+      "exit_code": 0,
+      "started_at": "2026-12-08T12:52:59.670775+00:00",
+      "stdout_stderr_log": "reports/chain-ready/generated.log"
+    },
+    {
+      "name": "mutants-all",
+      "command": "python tools/run_mutants.py --set all",
+      "exit_code": 0,
+      "started_at": "2026-12-08T12:52:59.906459+00:00",
+      "stdout_stderr_log": "reports/chain-ready/mutants-all.log"
+    }
+  ],
+  "manual_passed": 11,
+  "generated_passed": 38,
+  "mutation_killed": 10,
+  "mutation_total": 12,
+  "mutation_survived": [
+    "D-01",
+    "D-02"
+  ],
+  "all_checks_passed": true,
+  "push_status": "blocked: git -c credential.helper= push -u origin HEAD requires interactive GitHub credentials",
+  "compared_local_commit": "078c8d3",
+  "push_attempt_errors": [
+    "HTTPS: Permission to dimaQA31/L11.git denied to dimaQA31 (403)",
+    "SSH: Permission to dimaQA31/L11.git denied to dmytrobasiuk31",
+    "credential.helper disabled: could not read Username for https://github.com: Device not configured"
+  ]
+}

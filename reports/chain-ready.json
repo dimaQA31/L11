@@ -56,11 +56,9 @@
     "D-02"
   ],
   "all_checks_passed": true,
-  "push_status": "blocked: git -c credential.helper= push -u origin HEAD requires interactive GitHub credentials",
+  "push_status": "published; verified through the unauthenticated GitHub API",
   "compared_local_commit": "078c8d3",
-  "push_attempt_errors": [
-    "HTTPS: Permission to dimaQA31/L11.git denied to dimaQA31 (403)",
-    "SSH: Permission to dimaQA31/L11.git denied to dmytrobasiuk31",
-    "credential.helper disabled: could not read Username for https://github.com: Device not configured"
-  ]
+  "published_commit": "d343e6f14786fdb998d010e49ffe791d7671da3d",
+  "published_branch": "main",
+  "published_repository": "https://github.com/dimaQA31/L11"
 }

@@ -27,9 +27,10 @@
     "all": 10
   },
   "sources": [
-    "reports/baseline-timing.json",
+    "git:0a22105:reports/baseline-timing.json",
     "reports/generation.json",
     "reports/generation-attempt-01.json",
     "reports/review-timing.json"
-  ]
+  ],
+  "baseline_timer_source": "git:0a22105:reports/baseline-timing.json"
 }

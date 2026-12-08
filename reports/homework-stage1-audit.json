@@ -77,5 +77,6 @@
   ],
   "human_time_confirmation": "not_measured",
   "unverified_draft_baseline_minutes": 31,
-  "unverified_draft_baseline_minutes_used_in_costs": false
+  "unverified_draft_baseline_minutes_used_in_costs": false,
+  "baseline_timer_source": "git:0a22105:reports/baseline-timing.json"
 }

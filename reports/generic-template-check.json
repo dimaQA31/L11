@@ -1,0 +1,10 @@
+{
+  "file": "ai-adoption-impact-report.generic.md",
+  "sha256": "fd7739dd7a0bb2c8121f9534528dd30a59b65703af3645dc44a585376fe0a77f",
+  "encoding": "UTF-8",
+  "forbidden_pattern": "fx\\.py|app\\.engines|policy|tier[123]|EUR 1 000|[Зз]начення тіру|[Аа]рифметика|[Фф]орма результату|[Тт]ариф|PayPilot|D20|G-07|A-01|run_mutants|generation_summary|mutants\\.toml|tests/manual",
+  "grep_exit_code": 1,
+  "matches": [],
+  "all_ten_sections_present": true,
+  "all_seven_decision_rows_present": true
+}

@@ -1,0 +1,117 @@
+{
+  "set": "generated",
+  "paths": [
+    "tests/generated"
+  ],
+  "started_at": "2026-12-08T13:09:45.432469+01:00",
+  "mutants_file": "mutants.toml",
+  "mutants_git": {
+    "committed_at": "2026-12-04T17:21:16+01:00",
+    "commit": "851a49a",
+    "uncommitted": false,
+    "head": "b496dae"
+  },
+  "killed": 6,
+  "total": 12,
+  "mutation_score": 0.5,
+  "by_class": {
+    "значення тіру": {
+      "total": 3,
+      "killed": 0
+    },
+    "межа EUR 1 000": {
+      "total": 3,
+      "killed": 2
+    },
+    "арифметика": {
+      "total": 3,
+      "killed": 3
+    },
+    "форма результату": {
+      "total": 3,
+      "killed": 1
+    }
+  },
+  "survived": [
+    "A-01",
+    "A-02",
+    "A-03",
+    "B-03",
+    "D-01",
+    "D-02"
+  ],
+  "rows": [
+    {
+      "id": "A-01",
+      "class": "значення тіру",
+      "description": "клієнт tier2 платить 1.5 % замість 0.9 % (наслідок як у дефекту D20)",
+      "killed": false
+    },
+    {
+      "id": "A-02",
+      "class": "значення тіру",
+      "description": "клієнт tier1 платить 0.9 % замість 1.5 %",
+      "killed": false
+    },
+    {
+      "id": "A-03",
+      "class": "значення тіру",
+      "description": "клієнт tier3 платить 0.9 % замість 0.5 %",
+      "killed": false
+    },
+    {
+      "id": "B-01",
+      "class": "межа EUR 1 000",
+      "description": "точна межа безкоштовного ліміту стає платною: <= замінено на <",
+      "killed": true
+    },
+    {
+      "id": "B-02",
+      "class": "межа EUR 1 000",
+      "description": "перевірка ліміту ігнорує вже використану за місяць суму",
+      "killed": true
+    },
+    {
+      "id": "B-03",
+      "class": "межа EUR 1 000",
+      "description": "безкоштовний ліміт tier2 збільшено з EUR 1000 до EUR 1100",
+      "killed": false
+    },
+    {
+      "id": "C-01",
+      "class": "арифметика",
+      "description": "крос-курс множить курси до EUR замість ділення",
+      "killed": true
+    },
+    {
+      "id": "C-02",
+      "class": "арифметика",
+      "description": "спред з усієї суми завищено вдесятеро: дільник 10 замість 100",
+      "killed": true
+    },
+    {
+      "id": "C-03",
+      "class": "арифметика",
+      "description": "спред додається до суми конвертації замість віднімання",
+      "killed": true
+    },
+    {
+      "id": "D-01",
+      "class": "форма результату",
+      "description": "as_dict повертає рядки замість чисел для полів float",
+      "killed": false
+    },
+    {
+      "id": "D-02",
+      "class": "форма результату",
+      "description": "as_dict округлює числа до двох знаків замість шести",
+      "killed": false
+    },
+    {
+      "id": "D-03",
+      "class": "форма результату",
+      "description": "поле allowance_used_before_eur завжди нульове, навіть після використання ліміту",
+      "killed": true
+    }
+  ]
+}

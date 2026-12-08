@@ -1,0 +1,35 @@
+{
+  "human_minutes": {
+    "manual": {
+      "writing": null,
+      "review": null,
+      "rewrite": 0,
+      "total": null
+    },
+    "generated": {
+      "writing": 0,
+      "review": null,
+      "rewrite": null,
+      "total": null
+    }
+  },
+  "human_time_status": "not_measured; assistant execution intervals are not human labor measurements",
+  "baseline_assistant_minutes": "1.205498683452606166666666667",
+  "generation_minutes_success": "1.71555",
+  "generation_minutes_failed_attempt": "0.1961333333333333333333333333",
+  "generation_minutes_total": "1.911683333333333333333333333",
+  "generation_cost_usd_total": "0.1297308",
+  "review_assistant_minutes": "6.117435766666666666666666667",
+  "rewrite_assistant_minutes": "1.16012155",
+  "mutation_killed": {
+    "manual": 9,
+    "generated": 6,
+    "all": 10
+  },
+  "sources": [
+    "reports/baseline-timing.json",
+    "reports/generation.json",
+    "reports/generation-attempt-01.json",
+    "reports/review-timing.json"
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "audited_revision": "89cfe30",
+  "manual_functions": 7,
+  "generated_functions": 24,
+  "manual_commit": "da68ac8",
+  "mutants_commit": "851a49a",
+  "criteria_commit": "e727204",
+  "generated_commit": "ac50515",
+  "manual_committed_before_generation": true,
+  "mutants_committed_before_generation": true,
+  "criteria_committed_before_generation": true,
+  "inputs_unchanged": true,
+  "review_records": 24,
+  "review_required_fields_present": true,
+  "four_classes_three_sets_present": true,
+  "survivors_listed": true,
+  "coverage": {
+    "manual": {
+      "covered_lines": 22,
+      "statements": 33,
+      "display_percent": "67"
+    },
+    "generated": {
+      "covered_lines": 33,
+      "statements": 33,
+      "display_percent": "100"
+    }
+  },
+  "mutation_reports": [
+    {
+      "path": "reports/mutants-all-20261208-121004Z.json",
+      "set": "all",
+      "mutants_committed_before_run": true,
+      "uncommitted": false,
+      "killed": 10,
+      "total": 12,
+      "survived": [
+        "D-01",
+        "D-02"
+      ]
+    },
+    {
+      "path": "reports/mutants-generated-20261208-120945Z.json",
+      "set": "generated",
+      "mutants_committed_before_run": true,
+      "uncommitted": false,
+      "killed": 6,
+      "total": 12,
+      "survived": [
+        "A-01",
+        "A-02",
+        "A-03",
+        "B-03",
+        "D-01",
+        "D-02"
+      ]
+    },
+    {
+      "path": "reports/mutants-manual-20261208-120935Z.json",
+      "set": "manual",
+      "mutants_committed_before_run": true,
+      "uncommitted": false,
+      "killed": 9,
+      "total": 12,
+      "survived": [
+        "D-01",
+        "D-02",
+        "D-03"
+      ]
+    }
+  ],
+  "technical_package_checks_passed": true,
+  "method_limitations": [
+    "Baseline authored with Codex; not an independent human baseline.",
+    "Review and rewrites performed by Codex; human review time not measured.",
+    "No confirmed human time measurements; draft value of 31 minutes excluded from costs; original assistant timer retained."
+  ],
+  "human_time_confirmation": "not_measured",
+  "unverified_draft_baseline_minutes": 31,
+  "unverified_draft_baseline_minutes_used_in_costs": false
+}

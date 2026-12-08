@@ -1,0 +1,318 @@
+{
+  "review_start_ns": 1796731069678919000,
+  "review_started_at": "2026-12-08T12:57:49.679064+01:00",
+  "preparation_seconds": 169.290772,
+  "entry_last_ns": 1796731436725065000,
+  "records": [
+    {
+      "id": "G-01",
+      "test": "test_mid_rate_same_currency_is_one",
+      "verdict": "accepted",
+      "criterion": "Рівень assertion; Новизна",
+      "reason": "Перевіряє властивість mid_rate(EUR, EUR) = 1.0 конкретним числом. Прямої перевірки курсу однакової валютної пари немає в baseline. Для властивості Оракул не застосовується.",
+      "action": "прийнято як є",
+      "review_seconds": 12.973614,
+      "reviewed_at": "2026-12-08T13:00:51.943435+01:00"
+    },
+    {
+      "id": "G-02",
+      "test": "test_mid_rate_is_ratio_of_eur_rates",
+      "verdict": "rejected",
+      "criterion": "Оракул",
+      "reason": "expected обчислюється з policy.RATES_TO_EUR, яку читає і mid_rate; помилкова таблиця змінить обидві сторони assertion. Незалежні числові приклади конвертації вже є в M-05 і M-06.",
+      "action": "відхилено; без переписування, числові приклади конвертації залишено в baseline",
+      "review_seconds": 6.52827,
+      "reviewed_at": "2026-12-08T13:00:58.471768+01:00"
+    },
+    {
+      "id": "G-03",
+      "test": "test_mid_rate_inverse_pair_multiplies_to_one",
+      "verdict": "accepted",
+      "criterion": "Рівень assertion; Новизна",
+      "reason": "Перевіряє нову властивість взаємно обернених курсів: добуток двох напрямків дорівнює 1.0. Це додаткова перевірка зв'язку результатів, якої немає в baseline та G-01; Оракул для властивості не застосовується.",
+      "action": "прийнято як є",
+      "review_seconds": 7.798009,
+      "reviewed_at": "2026-12-08T13:01:06.269716+01:00"
+    },
+    {
+      "id": "G-04",
+      "test": "test_mid_rate_unknown_currency_raises",
+      "verdict": "accepted",
+      "criterion": "Рівень assertion; Новизна",
+      "reason": "Новий клас входів для mid_rate: невідома вихідна валюта, цільова валюта або обидві. Перевірено ValueError і повідомлення Unknown currency. Параметризація — один запис; Оракул для винятків не застосовується.",
+      "action": "прийнято як є",
+      "review_seconds": 7.091593,
+      "reviewed_at": "2026-12-08T13:01:13.361339+01:00"
+    },
+    {
+      "id": "G-05",
+      "test": "test_quote_unknown_tier_raises",
+      "verdict": "rejected",
+      "criterion": "Новизна",
+      "reason": "Дублює M-07: той самий клас невідомого тіру та той самий ValueError; інший рядок тіру не додає класу входів. M-07 також перевіряє точне повідомлення. Оракул для винятку не застосовується.",
+      "action": "відхилено; без переписування, правило перевіряє M-07",
+      "review_seconds": 9.117847,
+      "reviewed_at": "2026-12-08T13:01:22.479255+01:00"
+    },
+    {
+      "id": "G-06",
+      "test": "test_quote_unknown_currency_raises",
+      "verdict": "accepted",
+      "criterion": "Рівень assertion; Новизна",
+      "reason": "Перевіряє невідому валюту через публічний вхід quote: ValueError і повідомлення Unknown currency. У baseline помилкова валюта не перевіряється; G-04 перевіряє інший вхід API — mid_rate. Оракул для винятку не застосовується.",
+      "action": "прийнято як є",
+      "review_seconds": 10.062512,
+      "reviewed_at": "2026-12-08T13:01:32.541685+01:00"
+    },
+    {
+      "id": "G-07",
+      "test": "test_quote_within_allowance_has_no_spread",
+      "verdict": "accepted",
+      "criterion": "Оракул; Рівень assertion; Новизна",
+      "reason": "Головне правило — нульовий спред строго всередині ліміту: spread_pct і spread_amount порівнюються з незалежним 0.0. Половина ліміту для трьох тірів додає клас внутрішньої точки до точних меж M-02. Допоміжна перевірка gross через fx.mid_rate не є самостійним доказом правильності курсу.",
+      "action": "прийнято як є",
+      "review_seconds": 9.042004,
+      "reviewed_at": "2026-12-08T13:01:41.583687+01:00"
+    },
+    {
+      "id": "G-08",
+      "test": "test_quote_exactly_at_allowance_boundary_is_within",
+      "verdict": "rejected",
+      "criterion": "Новизна",
+      "reason": "Перевіряє точний ліміт лише tier1, тоді як M-02 вже перевіряє точні межі всіх трьох тірів та нульовий спред. Додаткового класу входів чи поля немає; умовний skip послаблює перевірку.",
+      "action": "відхилено; без переписування, межі залишено в M-02",
+      "review_seconds": 6.883919,
+      "reviewed_at": "2026-12-08T13:01:48.467590+01:00"
+    },
+    {
+      "id": "G-09",
+      "test": "test_quote_prior_usage_counts_toward_allowance",
+      "verdict": "accepted",
+      "criterion": "Рівень assertion; Новизна",
+      "reason": "Додає стан, коли весь ліміт використано ще до операції: allowance_applied має бути False. Також перевіряє нове поле allowance_used_before_eur як відображення переданого used. M-04 починає з частково використаного ліміту й цього поля не перевіряє; тариф із policy тут задає вхідний стан, а не очікуваний спред.",
+      "action": "прийнято як є",
+      "review_seconds": 11.432652,
+      "reviewed_at": "2026-12-08T13:01:59.900260+01:00"
+    },
+    {
+      "id": "G-10",
+      "test": "test_quote_over_allowance_charges_tier_spread",
+      "verdict": "rejected",
+      "criterion": "Оракул",
+      "reason": "Головна перевірка спреду порівнює його з _spread(tier), тобто policy.FX_SPREAD_PCT, яку читає і quote. Підміна тарифу змінює очікування разом із результатом. Незалежні 1.5 / 0.9 / 0.5 вже перевіряє M-01.",
+      "action": "відхилено; без переписування, тарифні значення перевіряє M-01",
+      "review_seconds": 9.215541,
+      "reviewed_at": "2026-12-08T13:02:09.115816+01:00"
+    },
+    {
+      "id": "G-11",
+      "test": "test_quote_spread_override_applies_when_over_allowance",
+      "verdict": "accepted",
+      "criterion": "Оракул; Рівень assertion; Новизна",
+      "reason": "Новий клас входу — явний ненульовий override понад ліміт. Головне правило перевірено незалежним значенням spread_pct = 2.5, заданим у тесті; очікуваний override не читається з policy. Допоміжна перевірка spread_amount спирається на q.gross_amount і не доводить правильності курсу.",
+      "action": "прийнято як є",
+      "review_seconds": 7.088709,
+      "reviewed_at": "2026-12-08T13:02:16.204461+01:00"
+    },
+    {
+      "id": "G-12",
+      "test": "test_quote_spread_override_zero_is_respected",
+      "verdict": "accepted",
+      "criterion": "Оракул; Рівень assertion; Новизна",
+      "reason": "Новий крайовий клас параметра override — явний 0.0 понад ліміт, відмінний від відсутнього override. Перевіряє конкретні spread_pct = 0.0 та spread_amount = 0.0; ці очікування не залежать від тарифної таблиці.",
+      "action": "прийнято як є",
+      "review_seconds": 6.813905,
+      "reviewed_at": "2026-12-08T13:02:23.018422+01:00"
+    },
+    {
+      "id": "G-13",
+      "test": "test_quote_spread_override_ignored_within_allowance",
+      "verdict": "accepted",
+      "criterion": "Оракул; Рівень assertion; Новизна",
+      "reason": "Нова комбінація умов — ненульовий override всередині безкоштовного ліміту. Конкретні 0.0 для спреду доводять пріоритет безкоштовного ліміту над override; G-11 і G-12 перевіряють перевищення ліміту.",
+      "action": "прийнято як є",
+      "review_seconds": 7.172095,
+      "reviewed_at": "2026-12-08T13:02:30.190570+01:00"
+    },
+    {
+      "id": "G-14",
+      "test": "test_quote_partial_allowance_charges_only_excess",
+      "verdict": "rejected",
+      "criterion": "Оракул",
+      "reason": "Очікувана сума часткового спреду залежить від _spread(TIER), _allowance(TIER), policy.to_eur та fx.mid_rate. Це повторне обчислення на тих самих тарифах і курсі, а не незалежне очікуване число. Новий корисний клас — операція перетинає залишок ліміту в partial_allowance.",
+      "action": "переписано як R-01 у tests/rewritten/test_fx_rewritten.py",
+      "rewrite_id": "R-01",
+      "review_seconds": 9.302433,
+      "reviewed_at": "2026-12-08T13:02:39.492939+01:00"
+    },
+    {
+      "id": "G-15",
+      "test": "test_quote_partial_allowance_exhausted_charges_full_spread",
+      "verdict": "rejected",
+      "criterion": "Оракул",
+      "reason": "Очікуваний повний спред у partial_allowance обчислено через q.gross_amount та _spread(TIER) із тієї самої policy. Варто зберегти новий стан використання понад увесь ліміт, де залишок має обмежуватися нулем.",
+      "action": "переписано як R-02 у tests/rewritten/test_fx_rewritten.py",
+      "rewrite_id": "R-02",
+      "review_seconds": 7.492386,
+      "reviewed_at": "2026-12-08T13:02:46.985327+01:00"
+    },
+    {
+      "id": "G-16",
+      "test": "test_quote_partial_flag_has_no_effect_within_allowance",
+      "verdict": "accepted",
+      "criterion": "Рівень assertion; Новизна",
+      "reason": "Нова комбінація входів — partial_allowance=True строго всередині ліміту. Перевірено нульовий спред конкретним 0.0 та властивість final_amount = gross_amount. Для властивості Оракул не застосовується; числове очікування нульового спреду незалежне.",
+      "action": "прийнято як є",
+      "review_seconds": 9.552834,
+      "reviewed_at": "2026-12-08T13:02:56.538143+01:00"
+    },
+    {
+      "id": "G-17",
+      "test": "test_quote_partial_allowance_zero_amount_does_not_divide_by_zero",
+      "verdict": "accepted",
+      "criterion": "Рівень assertion; Новизна",
+      "reason": "Новий клас входу — нульова сума з partial_allowance=True після вичерпання ліміту. Виклик завершується без ділення на нуль, gross_amount і spread_amount дорівнюють конкретному 0. Для заявленої властивості Оракул не застосовується.",
+      "action": "прийнято як є",
+      "review_seconds": 8.412845,
+      "reviewed_at": "2026-12-08T13:03:04.951032+01:00"
+    },
+    {
+      "id": "G-18",
+      "test": "test_quote_echoes_inputs_and_allowance_total",
+      "verdict": "rejected",
+      "criterion": "Оракул",
+      "reason": "Ім'я заявляє також правильність allowance_total_eur, але очікуваний ліміт береться з _allowance(TIER), тобто спільної policy; перевірка mid_rate теж викликає сам модуль. Перевірки відображення входів корисні, однак числова частина заявленого правила не має незалежного оракула.",
+      "action": "переписано як R-03 у tests/rewritten/test_fx_rewritten.py",
+      "rewrite_id": "R-03",
+      "review_seconds": 7.296421,
+      "reviewed_at": "2026-12-08T13:03:12.247679+01:00"
+    },
+    {
+      "id": "G-19",
+      "test": "test_quote_final_equals_gross_minus_spread",
+      "verdict": "rejected",
+      "criterion": "Новизна",
+      "reason": "Віднімання спреду від gross вже перевірено незалежними числовими результатами в M-03, M-04 і M-06. Повністю вичерпаний ліміт уже представлено G-09; інша велика сума використання не додає класу входів чи нового поля. Це властивість, тому Оракул не застосовується.",
+      "action": "відхилено; без переписування, арифметику final_amount перевіряє baseline",
+      "review_seconds": 7.947483,
+      "reviewed_at": "2026-12-08T13:03:20.195070+01:00"
+    },
+    {
+      "id": "G-20",
+      "test": "test_quote_as_dict_rounds_floats_to_6_places",
+      "verdict": "rejected",
+      "criterion": "Рівень assertion",
+      "reason": "Перевірка v == round(v, 6) не розрізняє округлення до двох і шести знаків, а рядкові значення пропускаються через isinstance. Немає конкретного очікуваного словника з числами й точністю. Це властивість, тому критерій Оракул не застосовується.",
+      "action": "переписано як R-04 у tests/rewritten/test_fx_rewritten.py",
+      "rewrite_id": "R-04",
+      "review_seconds": 9.142858,
+      "reviewed_at": "2026-12-08T13:03:29.338015+01:00"
+    },
+    {
+      "id": "G-21",
+      "test": "test_transfer_fee_matches_policy",
+      "verdict": "rejected",
+      "criterion": "Оракул",
+      "reason": "flat, pct та очікувана total_fee_eur обчислюються з policy.TRANSFER_FEES, яку читає і transfer_fee. Перевірка не відрізняє помилковий тариф від правильного. Новий корисний клас — ненульова сума для чотирьох типів переказу.",
+      "action": "переписано як R-05 у tests/rewritten/test_fx_rewritten.py",
+      "rewrite_id": "R-05",
+      "review_seconds": 7.257395,
+      "reviewed_at": "2026-12-08T13:03:36.595362+01:00"
+    },
+    {
+      "id": "G-22",
+      "test": "test_transfer_fee_zero_amount_is_flat_only",
+      "verdict": "rejected",
+      "criterion": "Оракул",
+      "reason": "Очікувана фіксована комісія для нульової суми береться з policy.TRANSFER_FEES, тому помилковий flat змінить обидві сторони assertion. Нульова сума переказу є окремим корисним класом входів.",
+      "action": "переписано як R-06 у tests/rewritten/test_fx_rewritten.py",
+      "rewrite_id": "R-06",
+      "review_seconds": 6.510248,
+      "reviewed_at": "2026-12-08T13:03:43.105653+01:00"
+    },
+    {
+      "id": "G-23",
+      "test": "test_transfer_fee_rounds_to_two_decimals",
+      "verdict": "rejected",
+      "criterion": "Рівень assertion",
+      "reason": "Обрано перший тариф internal із нульовою комісією: fee = 0.0, тож випадок не потребує округлення. Перевірка fee == round(fee, 2) порівнює результат із ним самим. Це властивість, тому Оракул не застосовується.",
+      "action": "переписано як R-07 у tests/rewritten/test_fx_rewritten.py",
+      "rewrite_id": "R-07",
+      "review_seconds": 6.996479,
+      "reviewed_at": "2026-12-08T13:03:50.102106+01:00"
+    },
+    {
+      "id": "G-24",
+      "test": "test_transfer_fee_unknown_type_raises",
+      "verdict": "accepted",
+      "criterion": "Рівень assertion; Новизна",
+      "reason": "Новий клас входу для transfer_fee — невідомий тип переказу. Перевіряє ValueError і повідомлення Unknown transfer type. Інші прийняті тести перевіряють валідацію mid_rate та quote, а не transfer_fee; Оракул для винятку не застосовується.",
+      "action": "прийнято як є",
+      "review_seconds": 6.623322,
+      "reviewed_at": "2026-12-08T13:03:56.725467+01:00"
+    }
+  ],
+  "review_end_ns": 1796731436725065000,
+  "review_finished_at": "2026-12-08T13:03:56.725467+01:00",
+  "review_seconds": 367.046146,
+  "rewrite_start_ns": 1796731473611888000,
+  "rewrite_started_at": "2026-12-08T13:04:33.612199+01:00",
+  "rewrite_last_ns": 1796731543219181000,
+  "rewrites": [
+    {
+      "id": "R-01",
+      "test": "test_partial_allowance_charges_spread_only_on_excess",
+      "seconds": 0.124429,
+      "finished_at": "2026-12-08T13:04:33.736612+01:00"
+    },
+    {
+      "id": "R-02",
+      "test": "test_partial_allowance_exhausted_charges_full_tier2_spread",
+      "seconds": 12.778824,
+      "finished_at": "2026-12-08T13:04:46.515431+01:00"
+    },
+    {
+      "id": "R-03",
+      "test": "test_quote_preserves_inputs_and_tier2_allowance_metadata",
+      "seconds": 10.096264,
+      "finished_at": "2026-12-08T13:04:56.611701+01:00"
+    },
+    {
+      "id": "R-04",
+      "test": "test_quote_as_dict_has_expected_numbers_rounded_to_six_places",
+      "seconds": 14.62018,
+      "finished_at": "2026-12-08T13:05:11.231879+01:00"
+    },
+    {
+      "id": "R-05",
+      "test": "test_transfer_fee_uses_published_tariffs_for_1000_eur",
+      "seconds": 12.532498,
+      "finished_at": "2026-12-08T13:05:23.764409+01:00"
+    },
+    {
+      "id": "R-06",
+      "test": "test_transfer_fee_zero_amount_charges_only_published_flat_fee",
+      "seconds": 11.301204,
+      "finished_at": "2026-12-08T13:05:35.065568+01:00"
+    },
+    {
+      "id": "R-07",
+      "test": "test_swift_transfer_fee_rounds_fractional_cents_to_two_places",
+      "seconds": 8.153894,
+      "finished_at": "2026-12-08T13:05:43.219483+01:00"
+    }
+  ],
+  "rewrite_end_ns": 1796731543219181000,
+  "rewrite_finished_at": "2026-12-08T13:05:43.219483+01:00",
+  "rewrite_seconds": 69.607293,
+  "reviewer": "Codex",
+  "timezone": "Europe/Vienna",
+  "rewritten_commit": "08c54f3",
+  "rewritten_validation": {
+    "command": ".venv/bin/python -m pytest tests/rewritten",
+    "passed": 13,
+    "test_functions": 7
+  },
+  "generated_sha256": "930955a519672dbef5109f8f50f5d794f477fadcdb2c768d8a749fa31b28592b",
+  "timing_method": "Measured wall-clock intervals; review total includes initial reading plus 24 individual checkpoints; rewriting includes setup and pytest verification; Markdown formatting and git commits excluded. AI execution time, not measured human time."
+}

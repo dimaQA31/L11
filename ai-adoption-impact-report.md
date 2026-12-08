@@ -161,45 +161,281 @@
 
 ## 5. Generation Review Log
 
-*Лабораторна: крок 5 · ДЗ: етапи 1–2 · Критерії 3 і 5. Запис на кожен згенерований тест, зокрема на прийняті. Параметризований тест — один запис. Якщо тест переписували, у `minutes` — дві частини: рев'ю + переписування. Переписані тести кладіть у `tests/rewritten/` з id `R-01`, `R-02`, …; файл у `tests/generated/` не змінюйте. Виняток — тести, червоні на оригінальному модулі: їх видаляють окремим комітом і записують як `rejected`.*
+**Виконавець:** Codex. Рев’ю та переписування виконано за допомогою AI; час людського рев’ю не вимірювався. Додаткових викликів Claude Code / Sonnet у цьому кроці не виконано.
 
-```
+**Критерії:** незмінені `prompts/review-criteria.md`, коміт `e727204`. Порядок G-01…G-24 відповідає порядку функцій у `tests/generated/test_fx_generated.py`; параметризована функція — один запис.
+
+**Загальні перевірки:** імена всіх функцій називають заявлене правило; годинник і спільний змінюваний стан не використовуються. Критерій крайового випадку застосовано до тесту точної межі G-08. Кожне рішення нижче оцінює головне правило з імені функції; виклики `policy` у службових параметрах оцінено щодо цього правила. Для винятків і властивостей критерій «Оракул» не застосовано.
+
+**Облік часу:** виміряні часові мітки збережено в `reports/review-timing.json`. Спочатку виконано огляд критеріїв, baseline і всього згенерованого набору; потім — пофункційний прохід із фіксацією рішення на кожній межі інтервалу. У `minutes` записано час цього пофункційного проходу; для переписаного тесту друга частина — окремий інтервал переписування. Попередній огляд додано до загального часу рев’ю, без розподілу між тестами. Переписування включає підготовку файлу; інтервал R-07 також включає перевірку всього переписаного набору. Оформлення Markdown і git-коміти залишено поза вимірюванням.
+
+| Таймер | Старт | Фініш | Хвилини роботи асистента |
+| --- | --- | --- | --- |
+| Рев’ю (Europe/Vienna) | 2026-12-08T12:57:49.679064+01:00 | 2026-12-08T13:03:56.725467+01:00 | 6.117436 |
+| Переписування (Europe/Vienna) | 2026-12-08T13:04:33.612199+01:00 | 2026-12-08T13:05:43.219483+01:00 | 1.160122 |
+
+**Записи:**
+
+```text
 id: G-01
-verdict: accepted / rejected
-criterion: <критерій з розділу 3 або —>
-reason: <що саме тест перевіряє або чого не перевіряє>
-action: <прийнято як є / відхилено / переписано вручну як R-… у tests/rewritten/>
-minutes: <рев'ю> + <переписування>   # напр. 1 + 2; без переписування — лише рев'ю
+test: test_mid_rate_same_currency_is_one
+verdict: accepted
+criterion: Рівень assertion; Новизна
+reason: Перевіряє властивість mid_rate(EUR, EUR) = 1.0 конкретним числом. Прямої перевірки курсу однакової валютної пари немає в baseline. Для властивості Оракул не застосовується.
+action: прийнято як є
+minutes: 0.216227
+```
 
+```text
 id: G-02
-…
-```
-
-*Приклад запису з теми:*
-
-```
-id: G-07
+test: test_mid_rate_is_ratio_of_eur_rates
 verdict: rejected
-criterion: рівень assertion
-reason: перевіряє isinstance(q.final_amount, float); не падає
-        на підміні спреду тіру
-action: переписано вручну як R-01 у tests/rewritten/
-minutes: 1 + 2
+criterion: Оракул
+reason: expected обчислюється з policy.RATES_TO_EUR, яку читає і mid_rate; помилкова таблиця змінить обидві сторони assertion. Незалежні числові приклади конвертації вже є в M-05 і M-06.
+action: відхилено; без переписування, числові приклади конвертації залишено в baseline
+minutes: 0.108804
+```
+
+```text
+id: G-03
+test: test_mid_rate_inverse_pair_multiplies_to_one
+verdict: accepted
+criterion: Рівень assertion; Новизна
+reason: Перевіряє нову властивість взаємно обернених курсів: добуток двох напрямків дорівнює 1.0. Це додаткова перевірка зв'язку результатів, якої немає в baseline та G-01; Оракул для властивості не застосовується.
+action: прийнято як є
+minutes: 0.129967
+```
+
+```text
+id: G-04
+test: test_mid_rate_unknown_currency_raises
+verdict: accepted
+criterion: Рівень assertion; Новизна
+reason: Новий клас входів для mid_rate: невідома вихідна валюта, цільова валюта або обидві. Перевірено ValueError і повідомлення Unknown currency. Параметризація — один запис; Оракул для винятків не застосовується.
+action: прийнято як є
+minutes: 0.118193
+```
+
+```text
+id: G-05
+test: test_quote_unknown_tier_raises
+verdict: rejected
+criterion: Новизна
+reason: Дублює M-07: той самий клас невідомого тіру та той самий ValueError; інший рядок тіру не додає класу входів. M-07 також перевіряє точне повідомлення. Оракул для винятку не застосовується.
+action: відхилено; без переписування, правило перевіряє M-07
+minutes: 0.151964
+```
+
+```text
+id: G-06
+test: test_quote_unknown_currency_raises
+verdict: accepted
+criterion: Рівень assertion; Новизна
+reason: Перевіряє невідому валюту через публічний вхід quote: ValueError і повідомлення Unknown currency. У baseline помилкова валюта не перевіряється; G-04 перевіряє інший вхід API — mid_rate. Оракул для винятку не застосовується.
+action: прийнято як є
+minutes: 0.167709
+```
+
+```text
+id: G-07
+test: test_quote_within_allowance_has_no_spread
+verdict: accepted
+criterion: Оракул; Рівень assertion; Новизна
+reason: Головне правило — нульовий спред строго всередині ліміту: spread_pct і spread_amount порівнюються з незалежним 0.0. Половина ліміту для трьох тірів додає клас внутрішньої точки до точних меж M-02. Допоміжна перевірка gross через fx.mid_rate не є самостійним доказом правильності курсу.
+action: прийнято як є
+minutes: 0.150700
+```
+
+```text
+id: G-08
+test: test_quote_exactly_at_allowance_boundary_is_within
+verdict: rejected
+criterion: Новизна
+reason: Перевіряє точний ліміт лише tier1, тоді як M-02 вже перевіряє точні межі всіх трьох тірів та нульовий спред. Додаткового класу входів чи поля немає; умовний skip послаблює перевірку.
+action: відхилено; без переписування, межі залишено в M-02
+minutes: 0.114732
+```
+
+```text
+id: G-09
+test: test_quote_prior_usage_counts_toward_allowance
+verdict: accepted
+criterion: Рівень assertion; Новизна
+reason: Додає стан, коли весь ліміт використано ще до операції: allowance_applied має бути False. Також перевіряє нове поле allowance_used_before_eur як відображення переданого used. M-04 починає з частково використаного ліміту й цього поля не перевіряє; тариф із policy тут задає вхідний стан, а не очікуваний спред.
+action: прийнято як є
+minutes: 0.190544
+```
+
+```text
+id: G-10
+test: test_quote_over_allowance_charges_tier_spread
+verdict: rejected
+criterion: Оракул
+reason: Головна перевірка спреду порівнює його з _spread(tier), тобто policy.FX_SPREAD_PCT, яку читає і quote. Підміна тарифу змінює очікування разом із результатом. Незалежні 1.5 / 0.9 / 0.5 вже перевіряє M-01.
+action: відхилено; без переписування, тарифні значення перевіряє M-01
+minutes: 0.153592
+```
+
+```text
+id: G-11
+test: test_quote_spread_override_applies_when_over_allowance
+verdict: accepted
+criterion: Оракул; Рівень assertion; Новизна
+reason: Новий клас входу — явний ненульовий override понад ліміт. Головне правило перевірено незалежним значенням spread_pct = 2.5, заданим у тесті; очікуваний override не читається з policy. Допоміжна перевірка spread_amount спирається на q.gross_amount і не доводить правильності курсу.
+action: прийнято як є
+minutes: 0.118145
+```
+
+```text
+id: G-12
+test: test_quote_spread_override_zero_is_respected
+verdict: accepted
+criterion: Оракул; Рівень assertion; Новизна
+reason: Новий крайовий клас параметра override — явний 0.0 понад ліміт, відмінний від відсутнього override. Перевіряє конкретні spread_pct = 0.0 та spread_amount = 0.0; ці очікування не залежать від тарифної таблиці.
+action: прийнято як є
+minutes: 0.113565
+```
+
+```text
+id: G-13
+test: test_quote_spread_override_ignored_within_allowance
+verdict: accepted
+criterion: Оракул; Рівень assertion; Новизна
+reason: Нова комбінація умов — ненульовий override всередині безкоштовного ліміту. Конкретні 0.0 для спреду доводять пріоритет безкоштовного ліміту над override; G-11 і G-12 перевіряють перевищення ліміту.
+action: прийнято як є
+minutes: 0.119535
+```
+
+```text
+id: G-14
+test: test_quote_partial_allowance_charges_only_excess
+verdict: rejected
+criterion: Оракул
+reason: Очікувана сума часткового спреду залежить від _spread(TIER), _allowance(TIER), policy.to_eur та fx.mid_rate. Це повторне обчислення на тих самих тарифах і курсі, а не незалежне очікуване число. Новий корисний клас — операція перетинає залишок ліміту в partial_allowance.
+action: переписано як R-01 у tests/rewritten/test_fx_rewritten.py; `test_partial_allowance_charges_spread_only_on_excess`
+minutes: 0.155041 + 0.002074
+```
+
+```text
+id: G-15
+test: test_quote_partial_allowance_exhausted_charges_full_spread
+verdict: rejected
+criterion: Оракул
+reason: Очікуваний повний спред у partial_allowance обчислено через q.gross_amount та _spread(TIER) із тієї самої policy. Варто зберегти новий стан використання понад увесь ліміт, де залишок має обмежуватися нулем.
+action: переписано як R-02 у tests/rewritten/test_fx_rewritten.py; `test_partial_allowance_exhausted_charges_full_tier2_spread`
+minutes: 0.124873 + 0.212980
+```
+
+```text
+id: G-16
+test: test_quote_partial_flag_has_no_effect_within_allowance
+verdict: accepted
+criterion: Рівень assertion; Новизна
+reason: Нова комбінація входів — partial_allowance=True строго всередині ліміту. Перевірено нульовий спред конкретним 0.0 та властивість final_amount = gross_amount. Для властивості Оракул не застосовується; числове очікування нульового спреду незалежне.
+action: прийнято як є
+minutes: 0.159214
+```
+
+```text
+id: G-17
+test: test_quote_partial_allowance_zero_amount_does_not_divide_by_zero
+verdict: accepted
+criterion: Рівень assertion; Новизна
+reason: Новий клас входу — нульова сума з partial_allowance=True після вичерпання ліміту. Виклик завершується без ділення на нуль, gross_amount і spread_amount дорівнюють конкретному 0. Для заявленої властивості Оракул не застосовується.
+action: прийнято як є
+minutes: 0.140214
+```
+
+```text
+id: G-18
+test: test_quote_echoes_inputs_and_allowance_total
+verdict: rejected
+criterion: Оракул
+reason: Ім'я заявляє також правильність allowance_total_eur, але очікуваний ліміт береться з _allowance(TIER), тобто спільної policy; перевірка mid_rate теж викликає сам модуль. Перевірки відображення входів корисні, однак числова частина заявленого правила не має незалежного оракула.
+action: переписано як R-03 у tests/rewritten/test_fx_rewritten.py; `test_quote_preserves_inputs_and_tier2_allowance_metadata`
+minutes: 0.121607 + 0.168271
+```
+
+```text
+id: G-19
+test: test_quote_final_equals_gross_minus_spread
+verdict: rejected
+criterion: Новизна
+reason: Віднімання спреду від gross вже перевірено незалежними числовими результатами в M-03, M-04 і M-06. Повністю вичерпаний ліміт уже представлено G-09; інша велика сума використання не додає класу входів чи нового поля. Це властивість, тому Оракул не застосовується.
+action: відхилено; без переписування, арифметику final_amount перевіряє baseline
+minutes: 0.132458
+```
+
+```text
+id: G-20
+test: test_quote_as_dict_rounds_floats_to_6_places
+verdict: rejected
+criterion: Рівень assertion
+reason: Перевірка v == round(v, 6) не розрізняє округлення до двох і шести знаків, а рядкові значення пропускаються через isinstance. Немає конкретного очікуваного словника з числами й точністю. Це властивість, тому критерій Оракул не застосовується.
+action: переписано як R-04 у tests/rewritten/test_fx_rewritten.py; `test_quote_as_dict_has_expected_numbers_rounded_to_six_places`
+minutes: 0.152381 + 0.243670
+```
+
+```text
+id: G-21
+test: test_transfer_fee_matches_policy
+verdict: rejected
+criterion: Оракул
+reason: flat, pct та очікувана total_fee_eur обчислюються з policy.TRANSFER_FEES, яку читає і transfer_fee. Перевірка не відрізняє помилковий тариф від правильного. Новий корисний клас — ненульова сума для чотирьох типів переказу.
+action: переписано як R-05 у tests/rewritten/test_fx_rewritten.py; `test_transfer_fee_uses_published_tariffs_for_1000_eur`
+minutes: 0.120957 + 0.208875
+```
+
+```text
+id: G-22
+test: test_transfer_fee_zero_amount_is_flat_only
+verdict: rejected
+criterion: Оракул
+reason: Очікувана фіксована комісія для нульової суми береться з policy.TRANSFER_FEES, тому помилковий flat змінить обидві сторони assertion. Нульова сума переказу є окремим корисним класом входів.
+action: переписано як R-06 у tests/rewritten/test_fx_rewritten.py; `test_transfer_fee_zero_amount_charges_only_published_flat_fee`
+minutes: 0.108504 + 0.188353
+```
+
+```text
+id: G-23
+test: test_transfer_fee_rounds_to_two_decimals
+verdict: rejected
+criterion: Рівень assertion
+reason: Обрано перший тариф internal із нульовою комісією: fee = 0.0, тож випадок не потребує округлення. Перевірка fee == round(fee, 2) порівнює результат із ним самим. Це властивість, тому Оракул не застосовується.
+action: переписано як R-07 у tests/rewritten/test_fx_rewritten.py; `test_swift_transfer_fee_rounds_fractional_cents_to_two_places`
+minutes: 0.116608 + 0.135898
+```
+
+```text
+id: G-24
+test: test_transfer_fee_unknown_type_raises
+verdict: accepted
+criterion: Рівень assertion; Новизна
+reason: Новий клас входу для transfer_fee — невідомий тип переказу. Перевіряє ValueError і повідомлення Unknown transfer type. Інші прийняті тести перевіряють валідацію mid_rate та quote, а не transfer_fee; Оракул для винятку не застосовується.
+action: прийнято як є
+minutes: 0.110389
 ```
 
 **Підсумок журналу:**
 
 | Показник | Значення |
 | --- | --- |
-| Згенеровано тестів (записів у журналі) | <N> |
-| Прийнято як є | <…> |
-| Відхилено | <…> |
-| З відхилених переписано вручну | <…> |
-| Частка відхилених, % | <відхилено / N> |
-| Найчастіший критерій відхилення | <…> |
-| Класи, які дали прийняті тести й яких немає в ручному наборі | <…> |
-| Хвилини на рев'ю, разом | <…> |
-| Хвилини на переписування, разом | <…> |
+| Згенеровано тестів (записів у журналі) | 24 |
+| Прийнято як є | 12 |
+| Відхилено | 12 |
+| З відхилених переписано у `tests/rewritten/` | 7 |
+| Частка відхилених, % | 50 % |
+| Найчастіший критерій відхилення | Оракул — 7; Новизна — 3; Рівень assertion — 2 |
+| Класи, які дали прийняті тести й яких немає в ручному наборі | Форма результату: `allowance_used_before_eur` (G-09). Нові класи входів: override (G-11…G-13), partial_allowance всередині ліміту й нульова сума (G-16…G-17), помилкові валюти й тип переказу (G-04, G-06, G-24); нові властивості курсу (G-01, G-03) |
+| Хвилини на попередній огляд | 2.821513 |
+| Хвилини на пофункційний прохід | 3.295923 |
+| Хвилини на рев’ю, разом (асистент) | 6.117436 |
+| Хвилини на переписування, разом (асистент) | 1.160122 |
+| Час людини на рев’ю та переписування | не вимірювався |
+
+**Переписаний набір:** `tests/rewritten/test_fx_rewritten.py`, 7 функцій / 13 тестових випадків; `.venv/bin/python -m pytest tests/rewritten` — **13 passed**. Коміт: `08c54f3` — `L11: переписані тести`.
+
+**Стан згенерованого набору:** усі 24 функції залишено без змін, включно з відхиленими; рішення журналу використовується для аналізу якості. На кроці 6 вимірюється початковий згенерований набір, а `tests/rewritten/` не входить до `--set all`.
 
 ---
 
